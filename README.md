@@ -18,6 +18,10 @@ retyping long commands, passwords or config files character by character.
 **iDracPaste** is a small macOS menu bar app that does the typing for you: copy text, click
 into the console, press a hotkey, and the clipboard is typed in as real keystrokes.
 
+<p align="center">
+  <img src="screenshots/main_menu.png" width="369" alt="iDracPaste menu">
+</p>
+
 ## Features
 
 - Lives in the menu bar, triggered by a global hotkey (default **⌃⌥⌘V**).
