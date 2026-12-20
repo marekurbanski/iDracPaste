@@ -4,6 +4,12 @@ All notable changes to iDracPaste are listed here.
 The build number increases automatically with every build (`./build.sh`).
 To see the version you're running, choose **About iDracPaste** from the menu.
 
+## 2.1 – 2026-12-20
+
+### Added
+- **Updates** in the menu: *Check Now* and *Check Automatically*. A new version can be installed with
+  one click, skipped or left for later. It never interrupts typing.
+
 ## 2.0 – 2026-12-15
 
 iDracPaste is now a native **macOS menu bar app** with an installer script.

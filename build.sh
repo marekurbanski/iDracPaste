@@ -158,7 +158,8 @@ echo "Version $VERSION (build $BUILD_NUMBER)"
 # --- Install ------------------------------------------------------------------------------
 
 echo "Quitting the running copy (if any)..."
-pkill -x IDracPaste 2>/dev/null && sleep 1 || true
+# -a: also when this script was started by the app itself (update from the menu).
+pkill -a -x IDracPaste 2>/dev/null && sleep 1 || true
 
 old_req=$(designated_requirement "$DEST")
 echo "Looking for older copies..."

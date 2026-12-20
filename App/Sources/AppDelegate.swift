@@ -23,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let settings = Settings.shared
     private let typer = Typer()
     private let aboutWindow = AboutWindow()
+    private let updater = Updater(name: "iDracPaste", repo: "marekurbanski/iDracPaste", script: "build.sh")
     private var statusItem: NSStatusItem!
     private var hotKey: HotKey?
     private var targetApp: NSRunningApplication?
@@ -45,6 +46,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.menu = menu
 
         registerHotKey()
+        updater.isBusy = { [weak self] in self?.busy ?? false }
+        updater.start()
 
         if !AXIsProcessTrusted() {
             // Shows the system prompt asking for Accessibility access.
@@ -144,6 +147,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             })
         }
         menu.addItem(.separator())
+        updater.addMenuItems(to: menu)
         menu.addItem(ClosureMenuItem("About iDracPaste") { [weak self] in self?.showAbout() })
         menu.addItem(ClosureMenuItem("Restart iDracPaste") { [weak self] in self?.relaunch() })
         menu.addItem(ClosureMenuItem("Quit iDracPaste") { NSApp.terminate(nil) })

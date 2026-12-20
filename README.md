@@ -40,6 +40,7 @@ into the console, press a hotkey, and the clipboard is typed in as real keystrok
 - Adjustable typing speed, delay after Enter, Tab handling (Tab key, 2 or 4 spaces)
   and key layout (US positions or your current Mac layout).
 - Optional launch at login.
+- Tells you about new versions and installs them from the menu.
 
 ## Requirements
 
@@ -80,6 +81,21 @@ That's it.
 
 ### Updating
 
+*Updates ▸ Check Now* in the menu asks GitHub for the newest [release](https://github.com/marekurbanski/iDracPaste/releases).
+With *Check Automatically* (on by default) iDracPaste also checks by itself shortly after it starts and then once a day.
+When there is a new version, a window shows what's new:
+
+- **Update** - downloads the source code of that release, builds it on your Mac and restarts the app. It is
+  signed with the same local certificate, so macOS keeps the permissions, and your settings stay. If
+  something goes wrong, the old version stays (the log is `~/Library/Logs/iDracPaste-update.log`);
+- **Skip This Version** - you won't be told about this version again, only about a newer one.
+  *Check Now* still shows it;
+- **Later** - asks again the next day or after a restart.
+
+The check only reads the public release page on GitHub; nothing about you or your settings is sent.
+
+You can also update by hand:
+
 ```bash
 cd iDracPaste
 git pull
@@ -93,7 +109,7 @@ same app and **keeps the Accessibility permission**.
 
 The current version is in the [`VERSION`](VERSION) file. `build.sh` adds a build number that
 increases with every build, and **About iDracPaste** in the menu shows both,
-e.g. *Version 2.0 (build 7)*. See [CHANGELOG.md](CHANGELOG.md) for the history of changes.
+e.g. *Version 2.1 (build 17)*. See [CHANGELOG.md](CHANGELOG.md) for the history of changes.
 
 ## Usage
 
@@ -120,6 +136,7 @@ It gives you 5 seconds to click into the console.
 | Confirm Long / Multi-line Text | on | Shows a preview first. The dialog's **Type, Don't Ask Again** button switches it off |
 | Hotkey | ⌃⌥⌘V | Also ⌃⇧⌘V, ⌃⌥V or F13 |
 | Launch at Login | off | |
+| Updates ▸ Check Automatically | on | Checks GitHub for a new version once a day; *Check Now* checks right away |
 
 ## Tips and limitations
 
@@ -197,6 +214,7 @@ App/Resources/      App icon
 App/Info.plist
 docs/icon.png       Icon shown in this README
 tools/make-icon.*   Icon generator (./tools/make-icon.sh → AppIcon.icns + docs/icon.png)
+tools/release.sh    Publishes a new version on GitHub
 build.sh            Build, sign and install script
 VERSION             Release version (edit by hand for a new release)
 BUILD_NUMBER        Build counter (increased automatically by build.sh)
