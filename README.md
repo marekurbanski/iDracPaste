@@ -82,15 +82,24 @@ That's it.
 ### Updating
 
 *Updates ▸ Check Now* in the menu asks GitHub for the newest [release](https://github.com/marekurbanski/iDracPaste/releases).
-With *Check Automatically* (on by default) iDracPaste also checks by itself shortly after it starts and then once a day.
-When there is a new version, a window shows what's new:
+With *Check Automatically* (on by default) iDracPaste also checks by itself shortly after it starts and then every hour.
+When there is a new version, a window shows what's new. Until you choose something there, the menu bar icon and
+*Updates* in the menu blink red:
+
+<p align="center">
+  <img src="screenshots/update_menu.png" width="370" alt="iDracPaste: a new version is waiting">
+  &nbsp;
+  <img src="screenshots/update_window.png" width="430" alt="iDracPaste: what's new">
+</p>
 
 - **Update** - downloads the source code of that release, builds it on your Mac and restarts the app. It is
   signed with the same local certificate, so macOS keeps the permissions, and your settings stay. If
   something goes wrong, the old version stays (the log is `~/Library/Logs/iDracPaste-update.log`);
-- **Skip This Version** - you won't be told about this version again, only about a newer one.
-  *Check Now* still shows it;
-- **Later** - asks again the next day or after a restart.
+- **Later** - quiet for a day (or until a restart), then it asks again;
+- **Don't Notify Me About This Version** - you won't be told about this version again, only about a newer one.
+  *Check Now* still shows it. To never be told about any version, turn off *Check Automatically*.
+
+Just closing the window doesn't stop the blinking: it reminds you until you choose.
 
 The check only reads the public release page on GitHub; nothing about you or your settings is sent.
 
@@ -136,7 +145,7 @@ It gives you 5 seconds to click into the console.
 | Confirm Long / Multi-line Text | on | Shows a preview first. The dialog's **Type, Don't Ask Again** button switches it off |
 | Hotkey | ⌃⌥⌘V | Also ⌃⇧⌘V, ⌃⌥V or F13 |
 | Launch at Login | off | |
-| Updates ▸ Check Automatically | on | Checks GitHub for a new version once a day; *Check Now* checks right away |
+| Updates ▸ Check Automatically | on | Checks GitHub for a new version every hour; *Check Now* checks right away |
 
 ## Tips and limitations
 

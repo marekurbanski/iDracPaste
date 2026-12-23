@@ -47,6 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         registerHotKey()
         updater.isBusy = { [weak self] in self?.busy ?? false }
+        updater.onBlink = { [weak self] in self?.drawIcon() }
         updater.start()
 
         if !AXIsProcessTrusted() {
@@ -59,10 +60,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: - Menu bar
 
     private func setIdle() {
-        let image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "iDracPaste")
-        image?.isTemplate = true
-        statusItem.button?.image = image
+        drawIcon()
         statusItem.button?.title = ""
+    }
+
+    /// Red when an update is waiting (the updater makes it blink).
+    private func drawIcon() {
+        guard let image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "iDracPaste") else { return }
+        image.isTemplate = true
+        statusItem.button?.image = updater.isRed
+            ? Updater.tinted(image, .systemRed, description: "iDracPaste - update available") : image
     }
 
     private func setStatus(_ text: String) {
