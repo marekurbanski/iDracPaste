@@ -4,6 +4,15 @@ All notable changes to iDracPaste are listed here.
 The build number increases automatically with every build (`./build.sh`).
 To see the version you're running, choose **About iDracPaste** from the menu.
 
+## 2.3 – 2026-12-29
+
+### Changed
+- **The menu stays open when you change an option**, so you can change several one after another without clicking the
+  menu bar icon every time. The check marks change at once. This applies to all the settings:
+  delays, *Tab Key Sends*, *Key Layout*, *Hotkey*, the switches, *Launch at Login* and *Updates ▸ Check Automatically*.
+- After a change the menu closes by itself when you don't use the mouse or the keyboard for 10 seconds. A click outside
+  the menu or Esc closes it right away, as before. Commands and windows close the menu as before.
+
 ## 2.2 – 2026-12-23
 
 ### Updates

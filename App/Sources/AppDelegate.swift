@@ -86,9 +86,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        let hk = settings.hotKey.title
 
-        let info = NSMenuItem(title: "\(hk) – type clipboard into the active window", action: nil, keyEquivalent: "")
+        let info = NSMenuItem(title: hotKeyLine, action: nil, keyEquivalent: "")
+        StickyMenu.onChange = { [weak self, weak info] in self.map { info?.title = $0.hotKeyLine } }
         info.isEnabled = false
         menu.addItem(info)
 
@@ -101,47 +101,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         menu.addItem(submenu("Delay Between Characters", Settings.charDelayOptions.map { ms in
-            ClosureMenuItem("\(ms) ms", checked: settings.charDelayMs == ms) { [weak self] in
+            StickyMenuItem("\(ms) ms", isOn: { [settings] in settings.charDelayMs == ms }) { [weak self] in
                 self?.settings.charDelayMs = ms
             }
         }))
         menu.addItem(submenu("Delay After Enter", Settings.newlineDelayOptions.map { ms in
-            ClosureMenuItem("\(ms) ms", checked: settings.newlineDelayMs == ms) { [weak self] in
+            StickyMenuItem("\(ms) ms", isOn: { [settings] in settings.newlineDelayMs == ms }) { [weak self] in
                 self?.settings.newlineDelayMs = ms
             }
         }))
         menu.addItem(submenu("Tab Key Sends", TabMode.allCases.map { mode in
-            ClosureMenuItem(mode.title, checked: settings.tabMode == mode) { [weak self] in
+            StickyMenuItem(mode.title, isOn: { [settings] in settings.tabMode == mode }) { [weak self] in
                 self?.settings.tabMode = mode
             }
         }))
         menu.addItem(submenu("Key Layout", LayoutMode.allCases.map { mode in
-            ClosureMenuItem(mode.title, checked: settings.layoutMode == mode) { [weak self] in
+            StickyMenuItem(mode.title, isOn: { [settings] in settings.layoutMode == mode }) { [weak self] in
                 self?.settings.layoutMode = mode
             }
         }))
-        menu.addItem(ClosureMenuItem("Convert “ ” – … é ü to ASCII", checked: settings.asciiFold) { [weak self] in
+        menu.addItem(StickyMenuItem("Convert “ ” – … é ü to ASCII", isOn: { [settings] in settings.asciiFold }) { [weak self] in
             guard let self else { return }
             self.settings.asciiFold.toggle()
         })
-        menu.addItem(ClosureMenuItem("Don't Send Trailing Enter", checked: settings.stripTrailingNewline) { [weak self] in
+        menu.addItem(StickyMenuItem("Don't Send Trailing Enter", isOn: { [settings] in settings.stripTrailingNewline }) { [weak self] in
             guard let self else { return }
             self.settings.stripTrailingNewline.toggle()
         })
-        menu.addItem(ClosureMenuItem("Confirm Long / Multi-line Text", checked: settings.confirmLong) { [weak self] in
+        menu.addItem(StickyMenuItem("Confirm Long / Multi-line Text", isOn: { [settings] in settings.confirmLong }) { [weak self] in
             guard let self else { return }
             self.settings.confirmLong.toggle()
         })
         menu.addItem(submenu("Hotkey", HotKeyPreset.all.map { preset in
-            ClosureMenuItem(preset.title, checked: settings.hotKey.id == preset.id) { [weak self] in
+            StickyMenuItem(preset.title, isOn: { [settings] in settings.hotKey.id == preset.id }) { [weak self] in
                 self?.settings.hotKey = preset
                 self?.registerHotKey()
             }
         }))
         menu.addItem(.separator())
 
-        let loginStatus = SMAppService.mainApp.status
-        menu.addItem(ClosureMenuItem("Launch at Login", checked: loginStatus == .enabled) { [weak self] in
+        menu.addItem(StickyMenuItem("Launch at Login", isOn: { SMAppService.mainApp.status == .enabled }) { [weak self] in
             self?.toggleLaunchAtLogin()
         })
         if AXIsProcessTrusted() {
@@ -159,6 +158,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(ClosureMenuItem("Restart iDracPaste") { [weak self] in self?.relaunch() })
         menu.addItem(ClosureMenuItem("Quit iDracPaste") { NSApp.terminate(nil) })
     }
+
+    private var hotKeyLine: String { "\(settings.hotKey.title) – type clipboard into the active window" }
 
     private func submenu(_ title: String, _ items: [NSMenuItem]) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
@@ -179,8 +180,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self?.hotKeyPressed()
         }
         if hotKey == nil {
-            showAlert("Can't register the hotkey \(preset.title)",
-                      "Another app is probably using it. Choose a different hotkey in the iDracPaste menu.")
+            StickyMenu.whenClosed { [weak self] in
+                self?.showAlert("Can't register the hotkey \(preset.title)",
+                                "Another app is probably using it. Choose a different hotkey in the iDracPaste menu.")
+            }
         }
     }
 
@@ -487,14 +490,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             } else {
                 try service.register()
                 if service.status == .requiresApproval {
-                    showAlert("Approval required",
-                              "Turn on iDracPaste in System Settings → General → Login Items.")
-                    SMAppService.openSystemSettingsLoginItems()
+                    StickyMenu.whenClosed { [self] in
+                        showAlert("Approval required",
+                                  "Turn on iDracPaste in System Settings → General → Login Items.")
+                        SMAppService.openSystemSettingsLoginItems()
+                    }
                 }
             }
         } catch {
-            showAlert("Couldn't change Launch at Login",
-                      error.localizedDescription + "\n\nMake sure the app is in /Applications.")
+            StickyMenu.whenClosed { [self] in
+                showAlert("Couldn't change Launch at Login",
+                          error.localizedDescription + "\n\nMake sure the app is in /Applications.")
+            }
         }
     }
 }

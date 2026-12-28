@@ -134,6 +134,9 @@ It gives you 5 seconds to click into the console.
 
 ### Settings (menu bar icon)
 
+The menu stays open when you change a setting, so you can change several at once. After a change it closes by itself
+when you don't use the mouse or the keyboard for 10 seconds.
+
 | Option | Default | Notes |
 |---|---|---|
 | Delay Between Characters | 50 ms | Increase to 80–120 ms if the console drops characters or capital letters |
